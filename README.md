@@ -1,71 +1,42 @@
-# Lending Case Study
-> Solving this assignment will give you an idea about how real business problems are solved using EDA. In this case study, apart from applying the techniques you have learnt in EDA, you will also develop a basic understanding of risk analytics in banking and financial services and understand how data is used to minimise the risk of losing money while lending to customers.
+# Lending Case Study: Loan Default Risk (EDA)
 
+Exploratory data analysis of past consumer loans to find the applicant and loan attributes that signal a higher risk of default. Group project from the IIIT Bangalore Executive PG Programme in ML & AI, by Abhishek Raj P and Praharika Reddy.
 
-## Table of Contents
-* [General Info](#general-information)
-* [Technologies Used](#technologies-used)
-    - Python
-    - Numpy
-    - Panda
-    - SNS
-* [Conclusions](#conclusions)
-* [Acknowledgements](#acknowledgements)
-    - Analysis done by Abhishek Raj P and Praharika Reddy 
+**Notebook:** [Group_Facilitator_AbhishekRaj P.ipynb](Group_Facilitator_AbhishekRaj%20P.ipynb) · **Data dictionary:** [Data_Dictionary.xlsx](Data_Dictionary.xlsx) · **Write-up:** [Lending case study.pdf](Lending%20case%20study.pdf)
 
-<!-- You can include any other section that is pertinent to your problem -->
+## Problem
 
-## General Information
-You work for a consumer finance company which specialises in lending various types of loans to urban customers. When the company receives a loan application, the company has to make a decision for loan approval based on the applicant’s profile. Two types of risks are associated with the bank’s decision:
+A consumer finance company has to decide whether to approve each loan application. Two risks pull in opposite directions:
 
-    If the applicant is likely to repay the loan, then not approving the loan results in a loss of business to the company
+- Rejecting an applicant who would have repaid loses business.
+- Approving an applicant who defaults loses money.
 
-    If the applicant is not likely to repay the loan, i.e. he/she is likely to default, then approving the loan may lead to a financial loss for the company
+The goal is to find patterns in past applications that predict default, so the lender can deny the loan, reduce the amount, or price the risk with a higher interest rate.
 
- 
+## Approach
 
-The data given below contains the information about past loan applicants and whether they ‘defaulted’ or not. The aim is to identify patterns which indicate if a person is likely to default, which may be used for taking actions such as denying the loan, reducing the amount of loan, lending (to risky applicants) at a higher interest rate, etc.
+- Data cleaning: dropped empty, single-value and post-loan columns, imputed missing employment length, converted interest rate and employment length to numbers
+- Univariate, segmented univariate and bivariate analysis of charged-off vs fully paid loans
+- Derived bins for income, loan amount and interest rate to compare default rates across segments
 
- 
+## Key findings
 
-In this case study, you will use EDA to understand how consumer attributes and loan attributes influence the tendency of default.
+Default rates are noticeably higher when:
 
-<!-- You don't have to answer all the questions - just the ones relevant to your project. -->
+- The loan is for home improvement and annual income is 60k to 70k
+- Home ownership is MORTGAGE and income is 60k to 70k, or the loan is 14k to 16k
+- The interest rate is 21% to 24% and income is 70k to 80k
+- The loan is 30k to 35k at an interest rate of 15% to 17.5%
+- The loan is for a small business and above 14k
+- The grade is F with a loan of 15k to 20k, or the grade is G with an interest rate above 20%
+- Employment length is 10+ years and the loan is 12k to 14k
+- Income is verified and the loan is above 16k
 
-## Conclusions
-- Conclusion  : We need to categorize the people who are most likely to default on the loan amount
-    
-        - The above analysis with respect to the charged off loans. There is a more probability of defaulting when :
-        - Applicants taking loan for 'home improvement' and have income of 60k -70k
-        - Applicants whose home ownership is 'MORTGAGE and have income of 60-70k
-        - Applicants who receive interest at the rate of 21-24% and have an income of 70k-80k
-        - Applicants who have taken a loan in the range 30k - 35k and are charged interest rate of 15-17.5 %
-        - Applicants who have taken a loan for small business and the loan amount is greater than 14k
-        - Applicants whose home ownership is 'MORTGAGE and have loan of 14-16k
-        - When grade is F and loan amount is between 15k-20k
-        - When employment length is 10yrs and loan amount is 12k-14k
-        - When the loan is verified and loan amount is above 16k
-        - For grade G and interest rate above 20%
+## Tech
 
+Python · Pandas · NumPy · Matplotlib · Seaborn · Jupyter
 
-<!-- You don't have to answer all the questions - just the ones relevant to your project. -->
+## References
 
-<!-- As the libraries versions keep on changing, it is recommended to mention the version of library used in this project -->
-
-## Acknowledgements
-Give credit here.
-- References if any
-    - https://towardsdatascience.com/an-extensive-guide-to-exploratory-data-analysis-ddd99a03199e
-    - https://www.geeksforgeeks.org/what-is-exploratory-data-analysis/
-
-
-
-## Contact
-Created by [@abhi41289] - feel free to contact me!
-
-
-<!-- Optional -->
-<!-- ## License -->
-<!-- This project is open source and available under the [... License](). -->
-
-<!-- You don't have to include all sections - just the one's relevant to your project -->
+- [An extensive guide to exploratory data analysis](https://towardsdatascience.com/an-extensive-guide-to-exploratory-data-analysis-ddd99a03199e)
+- [What is exploratory data analysis](https://www.geeksforgeeks.org/what-is-exploratory-data-analysis/)
